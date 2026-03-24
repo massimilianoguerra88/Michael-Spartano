@@ -15,12 +15,12 @@ export default function Home() {
       
       {/* Background Image - Static, no animation */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* Mobile: immagine ridotta all'85% con bordi scuri */}
+        {/* Mobile: immagine che copre tutto */}
         <div
           className="absolute inset-0 w-full h-full block md:hidden"
           style={{
             backgroundImage: `url(${bgImage})`,
-            backgroundSize: 'auto 85%',
+            backgroundSize: 'cover',
             backgroundPosition: '72% center',
             backgroundRepeat: 'no-repeat',
           }}
