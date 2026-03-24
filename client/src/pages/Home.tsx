@@ -15,13 +15,13 @@ export default function Home() {
       
       {/* Background Image - Static, no animation */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* Mobile: cover centrato sulla cornice */}
+        {/* Mobile: cornice a metà dimensione, centrata */}
         <div
           className="absolute inset-0 w-full h-full block md:hidden"
           style={{
             backgroundImage: `url(${bgImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: '79% center',
+            backgroundSize: 'auto 64%',
+            backgroundPosition: '89% center',
             backgroundRepeat: 'no-repeat',
           }}
         />
