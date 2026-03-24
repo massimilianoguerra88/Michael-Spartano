@@ -15,15 +15,12 @@ export default function Home() {
       
       {/* Background Image - Static, no animation */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* Mobile: immagine che copre tutto */}
-        <div
-          className="absolute inset-0 w-full h-full block md:hidden"
-          style={{
-            backgroundImage: `url(${bgImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: '50% 45%',
-            backgroundRepeat: 'no-repeat',
-          }}
+        {/* Mobile: img con contain così la cornice è sempre visibile */}
+        <img
+          src={bgImage}
+          alt=""
+          className="absolute inset-0 w-full h-full object-contain block md:hidden"
+          style={{ objectPosition: '72% center' }}
         />
         {/* Desktop: immagine che copre tutto */}
         <div
