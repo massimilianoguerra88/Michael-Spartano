@@ -21,7 +21,7 @@ export default function Home() {
           style={{
             backgroundImage: `url(${bgImage})`,
             backgroundSize: 'cover',
-            backgroundPosition: '72% center',
+            backgroundPosition: '50% 45%',
             backgroundRepeat: 'no-repeat',
           }}
         />
