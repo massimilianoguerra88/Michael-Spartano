@@ -21,8 +21,24 @@ export default function Home() {
           style={{
             backgroundImage: `url(${bgImage})`,
             backgroundSize: 'auto 64%',
-            backgroundPosition: '89% center',
+            backgroundPosition: '84% center',
             backgroundRepeat: 'no-repeat',
+          }}
+        />
+        {/* Mobile: gradient top to mask dark bar */}
+        <div
+          className="absolute top-0 left-0 w-full block md:hidden pointer-events-none"
+          style={{
+            height: '20%',
+            background: 'linear-gradient(to bottom, #05101a 0%, #05101a 40%, transparent 100%)',
+          }}
+        />
+        {/* Mobile: gradient bottom to mask dark bar */}
+        <div
+          className="absolute bottom-0 left-0 w-full block md:hidden pointer-events-none"
+          style={{
+            height: '20%',
+            background: 'linear-gradient(to top, #05101a 0%, #05101a 40%, transparent 100%)',
           }}
         />
         {/* Desktop: immagine che copre tutto */}
