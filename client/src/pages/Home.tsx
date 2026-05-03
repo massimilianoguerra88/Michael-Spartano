@@ -15,30 +15,14 @@ export default function Home() {
       
       {/* Background Image - Static, no animation */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* Mobile: cornice a metà dimensione, centrata */}
+        {/* Mobile: immagine ridotta all'85% con bordi scuri */}
         <div
           className="absolute inset-0 w-full h-full block md:hidden"
           style={{
             backgroundImage: `url(${bgImage})`,
-            backgroundSize: 'auto 64%',
-            backgroundPosition: '84% center',
+            backgroundSize: 'auto 85%',
+            backgroundPosition: '72% center',
             backgroundRepeat: 'no-repeat',
-          }}
-        />
-        {/* Mobile: gradient top to mask dark bar */}
-        <div
-          className="absolute top-0 left-0 w-full block md:hidden pointer-events-none"
-          style={{
-            height: '20%',
-            background: 'linear-gradient(to bottom, #05101a 0%, #05101a 40%, transparent 100%)',
-          }}
-        />
-        {/* Mobile: gradient bottom to mask dark bar */}
-        <div
-          className="absolute bottom-0 left-0 w-full block md:hidden pointer-events-none"
-          style={{
-            height: '20%',
-            background: 'linear-gradient(to top, #05101a 0%, #05101a 40%, transparent 100%)',
           }}
         />
         {/* Desktop: immagine che copre tutto */}
