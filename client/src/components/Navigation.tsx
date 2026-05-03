@@ -2,7 +2,55 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLang } from "@/contexts/LanguageContext";
+import { useT } from "@/i18n/useT";
+
+function getLinks(nav: ReturnType<typeof useT>["nav"]) {
+  return [
+    {
+      href: "/opere",
+      label: nav.opere,
+      subLinks: [
+        { href: "/opere/performance", label: nav.performance },
+        { href: "/opere/disegni", label: nav.disegni },
+        { href: "/opere/land-art", label: nav.landArt },
+        { href: "/opere/oggetti", label: nav.oggetti },
+        { href: "/opere/poesie", label: nav.poesie },
+      ],
+    },
+    {
+      href: "/pratica",
+      label: nav.pratica,
+      subLinks: [
+        {
+          href: "/pratica/non-dualismo",
+          label: nav.nonDualismo,
+          subLinks: [
+            { href: "/pratica/non-dualismo/sessione-individuale", label: nav.sessioneIndividuale },
+            { href: "/pratica/non-dualismo/seminario", label: nav.seminario },
+            { href: "/pratica/non-dualismo/meditazione", label: nav.meditazione },
+          ],
+        },
+        {
+          href: "/pratica/arte",
+          label: nav.arte,
+          subLinks: [
+            { href: "/pratica/arte/il-fiore-della-vita", label: nav.fioredellaVita },
+            { href: "/pratica/arte/corpo-natura", label: nav.corpoNatura },
+            { href: "/pratica/arte/tracce-di-fango", label: nav.tracceDiFango },
+            { href: "/pratica/arte/dipingere-naturalmente", label: nav.dipingereNaturalmente },
+            { href: "/pratica/arte/stone-balancing", label: nav.stoneBalancing },
+          ],
+        },
+        { href: "/pratica/musica", label: nav.musica },
+      ],
+    },
+    { href: "/educazione", label: nav.educazione },
+    { href: "/spazio-sorgente", label: nav.spazioSorgente },
+    { href: "/contatti", label: nav.contatti },
+    { href: "/news", label: nav.news },
+  ];
+}
 
 export function Navigation() {
   const [location] = useLocation();
@@ -11,52 +59,10 @@ export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [expandedMobileNested, setExpandedMobileNested] = useState<string | null>(null);
-  const { lang, setLang, t } = useLanguage();
 
-  const links = [
-    {
-      href: "/opere",
-      label: t("Opere", "Works"),
-      subLinks: [
-        { href: "/opere/performance", label: "Performance" },
-        { href: "/opere/disegni", label: t("Disegni", "Drawings") },
-        { href: "/opere/land-art", label: "Land Art" },
-        { href: "/opere/oggetti", label: t("Oggetti", "Objects") },
-        { href: "/opere/poesie", label: t("Poesie", "Poetry") },
-      ],
-    },
-    {
-      href: "/pratica",
-      label: t("Pratica", "Practice"),
-      subLinks: [
-        {
-          href: "/pratica/non-dualismo",
-          label: "Non-Dualismo",
-          subLinks: [
-            { href: "/pratica/non-dualismo/sessione-individuale", label: t("Sessione individuale", "Individual Session") },
-            { href: "/pratica/non-dualismo/seminario", label: "Seminario" },
-            { href: "/pratica/non-dualismo/meditazione", label: t("Meditazione", "Meditation") },
-          ],
-        },
-        {
-          href: "/pratica/arte",
-          label: "Arte",
-          subLinks: [
-            { href: "/pratica/arte/il-fiore-della-vita", label: t("Il Fiore della Vita", "The Flower of Life") },
-            { href: "/pratica/arte/corpo-natura", label: t("Corpo Natura", "Body Nature") },
-            { href: "/pratica/arte/tracce-di-fango", label: t("Tracce di fango", "Mud Traces") },
-            { href: "/pratica/arte/dipingere-naturalmente", label: t("Dipingere Naturalmente", "Painting Naturally") },
-            { href: "/pratica/arte/stone-balancing", label: "Stone Balancing" },
-          ],
-        },
-        { href: "/pratica/musica", label: t("Musica", "Music") },
-      ],
-    },
-    { href: "/educazione", label: t("Educazione", "Education") },
-    { href: "/spazio-sorgente", label: t("Spazio Sorgente", "Source Space") },
-    { href: "/contatti", label: t("Contatti", "Contacts") },
-    { href: "/news", label: "News" },
-  ];
+  const { lang, setLang } = useLang();
+  const t = useT();
+  const links = getLinks(t.nav);
 
   const isHome = location === "/";
 
@@ -90,6 +96,32 @@ export function Navigation() {
     setExpandedMobileNested(prev => prev === href ? null : href);
   };
 
+  const LangSwitcher = ({ className }: { className?: string }) => (
+    <div className={cn("flex items-center gap-1 text-xs tracking-widest font-sans select-none", className)}>
+      <button
+        onClick={() => setLang('it')}
+        className={cn(
+          "transition-opacity duration-200",
+          lang === 'it' ? "font-semibold opacity-100" : "opacity-50 hover:opacity-80"
+        )}
+        aria-label="Italiano"
+      >
+        IT
+      </button>
+      <span className="opacity-40">|</span>
+      <button
+        onClick={() => setLang('en')}
+        className={cn(
+          "transition-opacity duration-200",
+          lang === 'en' ? "font-semibold opacity-100" : "opacity-50 hover:opacity-80"
+        )}
+        aria-label="English"
+      >
+        EN
+      </button>
+    </div>
+  );
+
   return (
     <>
       <nav className={cn(
@@ -102,21 +134,20 @@ export function Navigation() {
               Michael Spartano
             </span>
             <span className="text-[16px] font-serif italic opacity-80 mt-1 absolute top-full left-1/2 -translate-x-1/2 whitespace-nowrap">
-              è solo un nome
+              {t.michaelSpartano.navSubtitle}
             </span>
           </a>
         </Link>
 
-        {!isHome && (
-          <Link href="/">
-            <a className="hidden md:block absolute left-1/2 -translate-x-1/2 text-base font-light tracking-wide hover:opacity-100 transition-opacity duration-300 opacity-80 top-8 py-2">
-              Home
-            </a>
-          </Link>
-        )}
-
         {/* Desktop nav */}
         <div className="hidden md:flex flex-wrap justify-end items-center gap-x-6 gap-y-2 text-sm md:text-base font-normal tracking-wide">
+          {!isHome && (
+            <Link href="/">
+              <a className="hover:opacity-100 transition-opacity duration-300 relative group opacity-100 block py-2">
+                {t.nav.home}
+              </a>
+            </Link>
+          )}
           {links.map((link) => (
             <div
               key={link.href}
@@ -156,10 +187,7 @@ export function Navigation() {
                     className="absolute left-1/2 -translate-x-1/2 top-full pt-2 min-w-[160px] flex flex-col items-center gap-2 z-[60]"
                   >
                     <div
-                      className={cn(
-                        "pt-4 flex flex-col items-center gap-2 min-w-[180px]",
-                        isHome ? "text-white" : "text-black"
-                      )}
+                      className="pt-4 pb-3 px-4 flex flex-col items-center gap-2 min-w-[180px]"
                     >
                       {link.subLinks.map((subLink) => (
                         <div
@@ -189,10 +217,7 @@ export function Navigation() {
                                 transition={{ duration: 0.2 }}
                                 className="absolute left-[calc(100%+0.5rem)] top-0 pt-0 min-w-[160px] flex flex-col items-start gap-2 z-[70]"
                               >
-                                <div className={cn(
-                                  "flex flex-col items-start gap-2 pl-4",
-                                  isHome ? "text-white" : "text-black"
-                                )}>
+                                <div className="flex flex-col items-start gap-2 px-4 py-2">
                                   {subLink.subLinks.map((nested) => (
                                     <Link key={nested.href} href={nested.href}>
                                       <a className={cn(
@@ -219,37 +244,15 @@ export function Navigation() {
             </div>
           ))}
 
-          {/* Language toggle */}
-          <div className="flex items-center gap-1 text-sm tracking-widest ml-2">
-            <button
-              onClick={() => setLang("it")}
-              className={cn(
-                "transition-opacity duration-200",
-                lang === "it" ? "opacity-100 font-semibold" : "opacity-40 hover:opacity-70"
-              )}
-              data-testid="button-lang-it"
-            >
-              IT
-            </button>
-            <span className="opacity-40">|</span>
-            <button
-              onClick={() => setLang("en")}
-              className={cn(
-                "transition-opacity duration-200",
-                lang === "en" ? "opacity-100 font-semibold" : "opacity-40 hover:opacity-70"
-              )}
-              data-testid="button-lang-en"
-            >
-              EN
-            </button>
-          </div>
+          {/* Desktop language switcher */}
+          <LangSwitcher className="ml-2" />
         </div>
 
         {/* Hamburger button — mobile only */}
         <button
           className="md:hidden flex flex-col justify-center items-center gap-[5px] w-8 h-8 z-[110]"
           onClick={() => setMobileOpen(o => !o)}
-          aria-label="Apri menu"
+          aria-label={t.michaelSpartano.menuOpen}
         >
           <span className={cn(
             "block w-6 h-px transition-all duration-300 origin-center",
@@ -285,7 +288,7 @@ export function Navigation() {
                   onClick={closeMobile}
                   className="font-serif text-xl tracking-wide py-4 border-b border-black/10 block text-black/70 hover:text-black transition-colors"
                 >
-                  Home
+                  {t.nav.home}
                 </a>
               </Link>
 
@@ -384,23 +387,9 @@ export function Navigation() {
                 </div>
               ))}
 
-              {/* Mobile language toggle */}
-              <div className="flex items-center gap-3 mt-8 text-base tracking-widest text-black">
-                <button
-                  onClick={() => { setLang("it"); closeMobile(); }}
-                  className={cn(lang === "it" ? "opacity-100 font-semibold" : "opacity-40")}
-                  data-testid="button-lang-it-mobile"
-                >
-                  IT
-                </button>
-                <span className="opacity-40">|</span>
-                <button
-                  onClick={() => { setLang("en"); closeMobile(); }}
-                  className={cn(lang === "en" ? "opacity-100 font-semibold" : "opacity-40")}
-                  data-testid="button-lang-en-mobile"
-                >
-                  EN
-                </button>
+              {/* Mobile language switcher */}
+              <div className="pt-8">
+                <LangSwitcher className="text-black" />
               </div>
             </div>
           </motion.div>

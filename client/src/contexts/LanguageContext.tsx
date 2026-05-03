@@ -1,29 +1,40 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 
-type Language = "it" | "en";
+type Lang = 'it' | 'en';
 
-interface LanguageContextType {
-  lang: Language;
-  setLang: (l: Language) => void;
-  t: (it: string, en: string) => string;
+interface LanguageContextValue {
+  lang: Lang;
+  setLang: (l: Lang) => void;
 }
 
-const LanguageContext = createContext<LanguageContextType>({
-  lang: "it",
+const LanguageContext = createContext<LanguageContextValue>({
+  lang: 'it',
   setLang: () => {},
-  t: (it) => it,
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Language>("it");
-  const t = (it: string, en: string) => (lang === "it" ? it : en);
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(() => {
+    try {
+      const stored = localStorage.getItem('lang');
+      if (stored === 'it' || stored === 'en') return stored;
+    } catch {}
+    return 'it';
+  });
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    try {
+      localStorage.setItem('lang', l);
+    } catch {}
+  };
+
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang }}>
       {children}
     </LanguageContext.Provider>
   );
 }
 
-export function useLanguage() {
+export function useLang() {
   return useContext(LanguageContext);
 }

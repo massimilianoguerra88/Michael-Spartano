@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { useT } from "@/i18n/useT";
 
 const poems = [
   { title: "Ciò che sei", path: "/opere/poesie/cio-che-sei" },
@@ -11,6 +12,7 @@ const poems = [
 ];
 
 export default function Poesie() {
+  const t = useT();
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -58,6 +60,31 @@ export default function Poesie() {
               </motion.li>
             ))}
           </ul>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut", delay: 0.8 }}
+          className="mt-10 md:mt-14 pt-8 border-t border-foreground/10 max-w-xl"
+        >
+          <div className="space-y-6 font-serif text-base text-foreground/80 leading-relaxed">
+            <p>
+              {t.poesie.donationIntro}<br />
+              {t.poesie.donationCta}{" "}{t.poesie.donationLink} <em>{t.poesie.donationBook}</em>.
+            </p>
+            <p>
+              {t.poesie.donateHere}{" "}
+              <a
+                href="https://paypal.me/MichaelSpartano73"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground/90 underline decoration-foreground underline-offset-2 hover:opacity-70 transition-opacity duration-300"
+              >
+                MichaelSpartano
+              </a>
+            </p>
+          </div>
         </motion.div>
 
       </main>

@@ -1,30 +1,27 @@
 import { Navigation } from "@/components/Navigation";
 import { motion } from "framer-motion";
-import fiore1 from "@/assets/images/fiore/fiore1.jpg";
-import fiore5 from "@/assets/images/fiore/fiore5.jpg";
-import fiore6 from "@/assets/images/fiore/fiore6.jpg";
-import fiore7 from "@/assets/images/fiore/fiore7.jpg";
-import fiore8 from "@/assets/images/fiore/fiore8.jpg";
-import fioreNew1 from "@/assets/images/fiore/fiore_new1.jpg";
-import fioreNew2 from "@/assets/images/fiore/fiore_new2.jpg";
-import fioreNew3 from "@/assets/images/fiore/fiore_new3.jpg";
-import fioreCrop1 from "@/assets/images/fiore/fiore_crop1.jpg";
-import fioreCrop2 from "@/assets/images/fiore/fiore_crop2.jpg";
+import fioreA from "@/assets/images/fiore/fiore_a.jpg";
+import fioreF from "@/assets/images/fiore/fiore_f.jpg";
+import fioreB from "@/assets/images/fiore/fiore_b.jpg";
+import fioreC from "@/assets/images/fiore/fiore_c.jpg";
+import fioreD from "@/assets/images/fiore/fiore_d.jpg";
+import fioreE from "@/assets/images/fiore/fiore_e.jpg";
+import { useT } from "@/i18n/useT";
+import { renderLines } from "@/i18n/renderLines";
 
 const images = [
-  { src: fiore1, alt: "Il Fiore della Vita incorniciato" },
-  { src: fioreNew1, alt: "Mano che colora il Fiore rosa e blu" },
-  { src: fiore5, alt: "Disegno del Fiore in lavorazione" },
-  { src: fioreNew2, alt: "Mani che colorano il Fiore giallo e rosso" },
-  { src: fiore6, alt: "Dettaglio del cerchio arcobaleno" },
-  { src: fioreCrop2, alt: "Tavolo con pennarelli e Fiore colorato" },
-  { src: fiore7, alt: "Fiore rosa e viola in lavorazione" },
-  { src: fioreNew3, alt: "Pratica del disegno del Fiore" },
-  { src: fioreCrop1, alt: "Due disegni in lavorazione sul tavolo" },
-  { src: fiore8, alt: "Fiore multicolore pastello" },
+  { src: fioreA, alt: "Il Fiore della Vita incorniciato su sfondo bianco" },
+  { src: fioreF, alt: "Geometria sacra e cosmologia del Fiore della Vita" },
+  { src: fioreB, alt: "Mani che disegnano il Fiore della Vita con il compasso" },
+  { src: fioreC, alt: "Mano che colora il Fiore della Vita con matite" },
+  { src: fioreD, alt: "Persona che colora il Fiore della Vita con matite colorate" },
+  { src: fioreE, alt: "Fiore della Vita colorato in lavorazione su carta" },
 ];
 
 export default function FioredellaVita() {
+  const t = useT();
+  const fdv = t.fioredellaVita;
+
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -46,10 +43,10 @@ export default function FioredellaVita() {
           className="mb-16 md:mb-24"
         >
           <h1 className="text-2xl md:text-3xl font-normal font-serif text-foreground/90 mb-2">
-            Il Fiore della Vita
+            {fdv.title}
           </h1>
           <p className="text-lg font-serif text-foreground/80 italic">
-            Un disegno sacro
+            {fdv.subtitle}
           </p>
         </motion.div>
 
@@ -62,42 +59,9 @@ export default function FioredellaVita() {
             className="flex-1 w-full text-left"
           >
             <div className="space-y-8 font-serif text-base text-foreground/80 leading-relaxed">
-              <p>
-                Il Fiore della Vita è una geometria sacra<br />
-                primordiale.<br />
-                Una forma semplice e potente,<br />
-                presente in antiche culture<br />
-                come matrice di perfezione.
-              </p>
-              
-              <p>
-                In questa pratica<br />
-                partiamo dal disegno.
-              </p>
-              
-              <p>
-                Cerchio dopo cerchio,<br />
-                il gesto si lento,<br />
-                preciso,<br />
-                ripetuto.
-              </p>
-
-              <p>
-                La mano segue la forma<br />
-                e l'attenzione si raccoglie.<br />
-                Il Fiore si rivela un'esperienza di presenza,<br />
-                ascolto<br />
-                e pazienza,<br />
-                in cui può emergere<br />
-                un naturale processo di guarigione.
-              </p>
-
-              <p>
-                Sono proposte sessioni<br />
-                individuali o di gruppo,<br />
-                in cui il disegno diventa<br />
-                uno spazio sacro di condivisione.
-              </p>
+              {fdv.paragraphs.map((para, i) => (
+                <p key={i}>{renderLines(para)}</p>
+              ))}
             </div>
           </motion.div>
 

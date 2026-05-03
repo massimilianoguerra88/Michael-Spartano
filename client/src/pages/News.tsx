@@ -1,55 +1,76 @@
+import { Navigation } from "@/components/Navigation";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Navigation } from "@/components/Navigation";
-import { useLanguage } from "@/contexts/LanguageContext";
-import newsImage from "@assets/images/locandina_voce_della_natura.png";
-
-const newsItems = [
-  {
-    slug: "la-voce-della-natura",
-    titleIt: "La voce della natura",
-    titleEn: "The Voice of Nature",
-    subtitleIt: "Bagno di Suoni e parole",
-    subtitleEn: "Sound and Word Bath",
-    image: newsImage,
-  },
-];
+import { useT } from "@/i18n/useT";
+import locandina1 from "@assets/Locandina_1775767650957.png";
 
 export default function News() {
-  const { t } = useLanguage();
+  const t = useT();
+
+  const events = [
+    {
+      src: locandina1,
+      title: t.news.voceNatura.title,
+      subtitle: t.news.voceNatura.subtitle,
+      slug: "la-voce-della-natura",
+    },
+  ];
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="min-h-screen bg-white"
+      transition={{ duration: 0.6, ease: "easeInOut" }}
+      className="min-h-screen bg-background text-foreground flex flex-col"
     >
-      <Navigation />
-      <main className="pt-36 pb-24 px-6 md:px-12 max-w-5xl mx-auto">
-        <h1 className="font-serif text-3xl mb-12">News</h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {newsItems.map((item) => (
-            <Link key={item.slug} href={`/news/${item.slug}`}>
-              <a className="group block" data-testid={`link-news-${item.slug}`}>
-                <div className="overflow-hidden mb-3">
-                  <img
-                    src={item.image}
-                    alt={t(item.titleIt, item.titleEn)}
-                    className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <p className="font-serif text-base text-black">
-                  {t(item.titleIt, item.titleEn)}
+      <div className="relative z-50">
+        <Navigation />
+      </div>
+
+      <main className="flex-1 w-full pt-28 md:pt-48 px-6 md:px-12 pb-16 md:pb-32 max-w-7xl mx-auto">
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
+          className="mb-16 md:mb-24"
+        >
+          <h1 className="text-2xl md:text-3xl font-normal font-serif text-foreground/90">
+            News
+          </h1>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-14">
+          {events.map((event, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 + index * 0.1 }}
+              className="flex flex-col items-start"
+              data-testid={`card-event-${index}`}
+            >
+              <img
+                src={event.src}
+                alt={event.title}
+                className="w-full object-contain rounded-sm"
+                data-testid={`img-event-${index}`}
+              />
+              <div className="mt-4 space-y-1">
+                <Link href={`/news/${event.slug}`}>
+                  <a className="font-serif text-lg font-normal text-foreground/90 underline decoration-foreground underline-offset-2 cursor-pointer hover:opacity-70 transition-opacity duration-300">
+                    {event.title}
+                  </a>
+                </Link>
+                <p className="font-serif text-base italic text-foreground/75">
+                  {event.subtitle}
                 </p>
-                <p className="font-serif text-sm italic text-black/60 mt-0.5">
-                  {t(item.subtitleIt, item.subtitleEn)}
-                </p>
-              </a>
-            </Link>
+              </div>
+            </motion.div>
           ))}
         </div>
+
       </main>
     </motion.div>
   );

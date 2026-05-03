@@ -6,17 +6,26 @@ import img3 from "@/assets/images/pratica/corpo_natura/cn_3.jpg";
 import img4 from "@/assets/images/pratica/corpo_natura/cn_4.jpg";
 import img5 from "@/assets/images/pratica/corpo_natura/cn_5.jpg";
 import img6 from "@/assets/images/pratica/corpo_natura/cn_6.jpg";
+import img7 from "@/assets/images/pratica/corpo_natura/cn_8.jpg";
+import img8 from "@/assets/images/pratica/corpo_natura/cn_7.jpg";
+import { useT } from "@/i18n/useT";
+import { renderLines } from "@/i18n/renderLines";
 
 const photos = [
-  { src: img1, alt: "Adulto disteso a terra con foglie e bambini attorno" },
+  { src: img1, alt: "Cesto e secchio con foglie e materiali naturali" },
   { src: img2, alt: "Adulto disteso a terra, bambino in piedi accanto" },
-  { src: img3, alt: "Materiali naturali disposti a terra: foglie, bacche, rametti" },
-  { src: img4, alt: "Adulto e bambini seduti osservano i materiali naturali disposti" },
-  { src: img5, alt: "Mano di bambino nel cesto di foglie e materiali naturali" },
-  { src: img6, alt: "Sagoma del corpo tracciata con rami e materiali naturali sul pavimento" },
+  { src: img3, alt: "Adulto e bambini seduti osservano i materiali naturali disposti" },
+  { src: img4, alt: "Materiali naturali disposti a terra: foglie, bacche, rametti" },
+  { src: img5, alt: "Sagoma del corpo tracciata con rami e materiali naturali sul pavimento" },
+  { src: img6, alt: "Sagoma del corpo tracciata con listelli chiari sul pavimento" },
+  { src: img7, alt: "Spirale e pattern di sassi sul terreno" },
+  { src: img8, alt: "Persona distesa accanto a sagoma tracciata con sassi" },
 ];
 
 export default function CorpoNatura() {
+  const t = useT();
+  const cn = t.corpoNatura;
+
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -38,10 +47,10 @@ export default function CorpoNatura() {
           className="mb-16 md:mb-24"
         >
           <h1 className="text-2xl md:text-3xl font-normal font-serif text-foreground/90 mb-2">
-            Corpo Natura
+            {cn.title}
           </h1>
           <p className="text-lg font-serif text-foreground/80 italic">
-            Ascolto e osservazione
+            {cn.subtitle}
           </p>
         </motion.div>
 
@@ -54,56 +63,9 @@ export default function CorpoNatura() {
             className="flex-1 w-full text-left"
           >
             <div className="space-y-8 font-serif text-base text-foreground/80 leading-relaxed">
-              <p>
-                Nasce dall'ascolto del corpo<br />
-                come primo luogo di relazione<br />
-                con lo spazio<br />
-                e con ciò che chiamiamo natura.
-              </p>
-
-              <p>
-                Il corpo viene accolto così com'è:<br />
-                disteso, presente,<br />
-                non chiamato a fare.
-              </p>
-
-              <p>
-                Intorno ad esso,<br />
-                elementi raccolti nel luogo:<br />
-                foglie, rami, semi, tracce vegetali<br />
-                vengono disposti sul perimetro del corpo<br />
-                attraverso un gesto semplice e condiviso.
-              </p>
-
-              <p>
-                Prende forma una sagoma temporanea:<br />
-                qualcosa che emerge,<br />
-                resta per un tempo,<br />
-                e può dissolversi.
-              </p>
-
-              <p>
-                La pratica è nata con i bambini,<br />
-                dove il sapere corporeo è diretto,<br />
-                senza mediazione.
-              </p>
-
-              <p>
-                Con gli adulti<br />
-                diventa uno spazio di sospensione del fare,<br />
-                un ritorno a una percezione non separata.
-              </p>
-
-              <p>
-                Può essere attivato come gesto intimo,<br />
-                come pratica condivisa<br />
-                o come azione aperta nello spazio.
-              </p>
-
-              <p>
-                Rimane essenziale.<br />
-                Non spettacolare.
-              </p>
+              {cn.paragraphs.map((para, i) => (
+                <p key={i}>{renderLines(para)}</p>
+              ))}
             </div>
           </motion.div>
 

@@ -1,71 +1,57 @@
+import { Navigation } from "@/components/Navigation";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Navigation } from "@/components/Navigation";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useT } from "@/i18n/useT";
+import { renderLines } from "@/i18n/renderLines";
 
 export default function LaVoceDellaNatura() {
-  const { t } = useLanguage();
+  const t = useT();
+  const v = t.news.voceNatura;
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="min-h-screen bg-white"
+      transition={{ duration: 0.6, ease: "easeInOut" }}
+      className="min-h-screen bg-background text-foreground flex flex-col"
     >
-      <Navigation />
-      <main className="pt-36 pb-24 px-6 md:px-12 max-w-2xl mx-auto">
-        <Link href="/news">
-          <a className="text-sm text-black/50 hover:text-black transition-colors mb-8 inline-block">
-            &larr; News
-          </a>
-        </Link>
+      <div className="relative z-50">
+        <Navigation />
+      </div>
 
-        <h1 className="font-serif text-3xl mt-2 mb-1">
-          {t("La voce della natura", "The Voice of Nature")}
-        </h1>
-        <p className="font-serif italic text-black/60 mb-10">
-          {t("Bagno di Suoni e parole", "Sound and Word Bath")}
-        </p>
+      <main className="flex-1 w-full pt-28 md:pt-48 px-6 md:px-12 pb-16 md:pb-32 max-w-7xl mx-auto">
 
-        <div className="font-serif text-base leading-relaxed space-y-4 text-black/80">
-          <p>
-            {t(
-              "Una sessione di immersione sonora guidata dalla voce, da elementi naturali e da strumenti armonici come lira pentatonica, piramide di cristallo, handpan tongue drum ed altri.",
-              "A sound immersion session guided by voice, natural elements and harmonic instruments such as pentatonic lyre, crystal pyramid, handpan tongue drum and others."
-            )}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
+          className="mb-16 md:mb-24"
+        >
+          <Link href="/news">
+            <a className="font-serif text-sm text-foreground/50 hover:text-foreground/80 transition-colors duration-300 cursor-pointer mb-6 inline-block">← News</a>
+          </Link>
+          <h1 className="text-2xl md:text-3xl font-normal font-serif text-foreground/90">
+            {v.title}
+          </h1>
+          <p className="text-lg font-serif italic text-foreground/75 mt-1">
+            {v.subtitle}
           </p>
-          <p>
-            {t(
-              "Il suono diventa uno spazio di rilassamento profondo e di riconnessione con il silenzio.",
-              "Sound becomes a space of deep relaxation and reconnection with silence."
-            )}
-          </p>
-          <p>{t("Aperto a tutti, grandi e piccoli.", "Open to everyone, adults and children.")}</p>
-          <p>
-            {t("Adulto: 20€", "Adult: 20€")}
-            <br />
-            {t("Bimbo: 5€", "Child: 5€")}
-          </p>
-          <p>
-            {t("Info/conferma di partecipazione:", "Info/registration:")}
-            <br />
-            <a
-              href="mailto:spartanomichael@gmail.com"
-              className="underline hover:opacity-70 transition-opacity"
-            >
-              spartanomichael@gmail.com
-            </a>
-            <br />
-            <a
-              href="tel:+393206074072"
-              className="underline hover:opacity-70 transition-opacity"
-            >
-              3206074072
-            </a>
-          </p>
-        </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+          className="max-w-xl text-left"
+        >
+          <div className="space-y-8 font-serif text-base text-foreground/80 leading-relaxed">
+            <p>{renderLines(v.p1)}</p>
+            <p>{renderLines(v.p2)}</p>
+            <p>{renderLines(v.p3)}</p>
+          </div>
+        </motion.div>
+
       </main>
     </motion.div>
   );

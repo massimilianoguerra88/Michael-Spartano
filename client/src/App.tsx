@@ -3,6 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { AnimatePresence } from "framer-motion";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import Home from "@/pages/Home";
 import Opere from "@/pages/Opere";
 import Placeholder from "@/pages/Placeholder";
@@ -38,10 +39,9 @@ import Innatura from "@/pages/opere/poesie/Innatura";
 import IlSilenzioDelleParole from "@/pages/opere/poesie/IlSilenzioDelleParole";
 import AllUno from "@/pages/opere/poesie/AllUno";
 import CioCheSei from "@/pages/opere/poesie/CioCheSei";
-import NotFound from "@/pages/not-found";
 import News from "@/pages/News";
 import LaVoceDellaNatura from "@/pages/news/LaVoceDellaNatura";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import NotFound from "@/pages/not-found";
 
 function Router() {
   const [location] = useLocation();
@@ -96,13 +96,13 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
+    <LanguageProvider>
+      <QueryClientProvider client={queryClient}>
         <Toaster />
         <Router />
         <div className="fixed inset-0 pointer-events-none opacity-[0.07] z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-100 contrast-150 mix-blend-multiply" />
-      </LanguageProvider>
-    </QueryClientProvider>
+      </QueryClientProvider>
+    </LanguageProvider>
   );
 }
 

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import bgImage from "@assets/unnamed_1771316738230.jpg";
+import bgImageMobile from "@assets/home_mobile_1775577323770.jpg";
 
 export default function Home() {
   return (
@@ -15,13 +16,14 @@ export default function Home() {
       
       {/* Background Image - Static, no animation */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* Mobile: immagine ridotta all'85% con bordi scuri */}
+        {/* Mobile: crop quasi quadrato con acqua intorno alla cornice */}
         <div
           className="absolute inset-0 w-full h-full block md:hidden"
           style={{
-            backgroundImage: `url(${bgImage})`,
-            backgroundSize: 'auto 85%',
-            backgroundPosition: '72% center',
+            backgroundColor: '#0d2a40',
+            backgroundImage: `url(${bgImageMobile})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
           }}
         />
