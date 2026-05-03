@@ -271,12 +271,14 @@ export const it = {
     ],
   },
   news: {
-    voceNatura: {
-      title: "La voce della natura",
-      subtitle: "Bagno di Suoni e parole",
-      p1: "Una sessione di immersione sonora guidata dalla voce, da elementi naturali e da strumenti armonici come lira pentatonica, piramide di cristallo, handpan tongue drum ed altri.\nIl suono diventa uno spazio di rilassamento profondo e di riconnessione con il silenzio.",
-      p2: "Aperto a tutti, grandi e piccoli.\nAdulto: 20€\nBimbo: 5€",
-      p3: "Info/conferma di partecipazione:\nspartanomichael@gmail.com\n3206074072",
+    fioredellaVita: {
+      title: "Il Fiore della Vita",
+      subtitle: "Seminario di Geometria Sacra",
+      p1: "Armonia, perfezione, equilibrio.\nIl Fiore della Vita è uno dei simboli più antichi della geometria sacra: rappresenta l'interconnessione di tutte le cose.",
+      p2: "Durante questo seminario vivrai un'esperienza diretta che unisce meditazione, teoria e pratica.\nAttraverso il disegno, entrerai in contatto con una struttura invisibile che richiede presenza e ascolto.\nUn'esperienza semplice e profonda, accessibile a tutti, che conduce alla sorgente.",
+      p3: "Cosa faremo\n• Breve meditazione guidata\n• Introduzione alla geometria sacra\n• Significato e storia del Fiore della Vita\n• Disegno pratico guidato",
+      p4: "DATA: Sabato 16 maggio\nORARIO: 10.00–13.00\nLUOGO: Istituto de' Bardi | Via de' Michelozzi 2 | Firenze\nQUOTA DI PARTECIPAZIONE: 30€ (materiali inclusi)",
+      p5: "*Posti limitati\nPer informazioni e prenotazioni:\nsegreteria@istitutodebardi.org | 344 4110386 (WhatsApp)",
     },
   },
 };

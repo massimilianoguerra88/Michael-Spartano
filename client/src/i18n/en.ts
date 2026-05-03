@@ -273,12 +273,14 @@ export const en: Translations = {
     ],
   },
   news: {
-    voceNatura: {
-      title: "The voice of nature",
-      subtitle: "A bath of sounds and words",
-      p1: "A session of sound immersion guided by the voice, natural elements and harmonic instruments such as pentatonic lyre, crystal pyramid, handpan tongue drum and others.\nSound becomes a space of deep relaxation and reconnection with silence.",
-      p2: "Open to everyone, adults and children.\nAdult: 20€\nChild: 5€",
-      p3: "Info/registration:\nspartanomichael@gmail.com\n3206074072",
+    fioredellaVita: {
+      title: "The Flower of Life",
+      subtitle: "Sacred Geometry Seminar",
+      p1: "Harmony, perfection, balance.\nThe Flower of Life is one of the most ancient symbols of sacred geometry: it represents the interconnection of all things.",
+      p2: "During this seminar you will live a direct experience that unites meditation, theory and practice.\nThrough drawing, you will come into contact with an invisible structure that requires presence and deep listening.\nA simple and profound experience, accessible to everyone, that leads to the source.",
+      p3: "What we will do\n• A brief guided meditation\n• Introduction to sacred geometry\n• Meaning and history of the Flower of Life\n• Guided practical drawing",
+      p4: "DATE: Saturday 16 May\nTIME: 10:00–13:00\nVENUE: Istituto de' Bardi | Via de' Michelozzi 2 | Florence\nPARTICIPATION FEE: €30 (materials included)",
+      p5: "*Limited spots\nFor information and reservations:\nsegreteria@istitutodebardi.org | 344 4110386 (WhatsApp)",
     },
   },
 };
