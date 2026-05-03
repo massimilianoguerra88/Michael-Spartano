@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Navigation } from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
-import newsImage from "@assets/image_1774340674861.png";
+import newsImage from "@assets/images/locandina_voce_della_natura.png";
 
 const newsItems = [
   {
