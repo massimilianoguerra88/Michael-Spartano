@@ -39,6 +39,9 @@ import IlSilenzioDelleParole from "@/pages/opere/poesie/IlSilenzioDelleParole";
 import AllUno from "@/pages/opere/poesie/AllUno";
 import CioCheSei from "@/pages/opere/poesie/CioCheSei";
 import NotFound from "@/pages/not-found";
+import News from "@/pages/News";
+import LaVoceDellaNatura from "@/pages/news/LaVoceDellaNatura";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 
 function Router() {
   const [location] = useLocation();
@@ -83,6 +86,8 @@ function Router() {
         <Route path="/educazione" component={Educazione} />
         <Route path="/spazio-sorgente" component={SpazioSorgente} />
         <Route path="/contatti" component={Contatti} />
+        <Route path="/news" component={News} />
+        <Route path="/news/la-voce-della-natura" component={LaVoceDellaNatura} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>
@@ -92,9 +97,11 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Toaster />
-      <Router />
-      <div className="fixed inset-0 pointer-events-none opacity-[0.07] z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-100 contrast-150 mix-blend-multiply" />
+      <LanguageProvider>
+        <Toaster />
+        <Router />
+        <div className="fixed inset-0 pointer-events-none opacity-[0.07] z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-100 contrast-150 mix-blend-multiply" />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

@@ -2,50 +2,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const links = [
-  { 
-    href: "/opere", 
-    label: "Opere",
-    subLinks: [
-      { href: "/opere/performance", label: "Performance" },
-      { href: "/opere/disegni", label: "Disegni" },
-      { href: "/opere/land-art", label: "Land Art" },
-      { href: "/opere/oggetti", label: "Oggetti" },
-      { href: "/opere/poesie", label: "Poesie" },
-    ]
-  },
-  { 
-    href: "/pratica", 
-    label: "Pratica",
-    subLinks: [
-      { 
-        href: "/pratica/non-dualismo", 
-        label: "Non-Dualismo",
-        subLinks: [
-          { href: "/pratica/non-dualismo/sessione-individuale", label: "Sessione individuale" },
-          { href: "/pratica/non-dualismo/seminario", label: "Seminario" },
-          { href: "/pratica/non-dualismo/meditazione", label: "Meditazione" }
-        ]
-      },
-      { 
-        href: "/pratica/arte", 
-        label: "Arte",
-        subLinks: [
-          { href: "/pratica/arte/il-fiore-della-vita", label: "Il Fiore della Vita" },
-          { href: "/pratica/arte/corpo-natura", label: "Corpo Natura" },
-          { href: "/pratica/arte/tracce-di-fango", label: "Tracce di fango" },
-          { href: "/pratica/arte/dipingere-naturalmente", label: "Dipingere Naturalmente" },
-          { href: "/pratica/arte/stone-balancing", label: "Stone balancing" }
-        ]
-      },
-      { href: "/pratica/musica", label: "Musica" },
-    ]
-  },
-  { href: "/educazione", label: "Educazione" },
-  { href: "/spazio-sorgente", label: "Spazio Sorgente" },
-  { href: "/contatti", label: "Contatti" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Navigation() {
   const [location] = useLocation();
@@ -54,6 +11,52 @@ export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [expandedMobileNested, setExpandedMobileNested] = useState<string | null>(null);
+  const { lang, setLang, t } = useLanguage();
+
+  const links = [
+    {
+      href: "/opere",
+      label: t("Opere", "Works"),
+      subLinks: [
+        { href: "/opere/performance", label: "Performance" },
+        { href: "/opere/disegni", label: t("Disegni", "Drawings") },
+        { href: "/opere/land-art", label: "Land Art" },
+        { href: "/opere/oggetti", label: t("Oggetti", "Objects") },
+        { href: "/opere/poesie", label: t("Poesie", "Poetry") },
+      ],
+    },
+    {
+      href: "/pratica",
+      label: t("Pratica", "Practice"),
+      subLinks: [
+        {
+          href: "/pratica/non-dualismo",
+          label: "Non-Dualismo",
+          subLinks: [
+            { href: "/pratica/non-dualismo/sessione-individuale", label: t("Sessione individuale", "Individual Session") },
+            { href: "/pratica/non-dualismo/seminario", label: "Seminario" },
+            { href: "/pratica/non-dualismo/meditazione", label: t("Meditazione", "Meditation") },
+          ],
+        },
+        {
+          href: "/pratica/arte",
+          label: "Arte",
+          subLinks: [
+            { href: "/pratica/arte/il-fiore-della-vita", label: t("Il Fiore della Vita", "The Flower of Life") },
+            { href: "/pratica/arte/corpo-natura", label: t("Corpo Natura", "Body Nature") },
+            { href: "/pratica/arte/tracce-di-fango", label: t("Tracce di fango", "Mud Traces") },
+            { href: "/pratica/arte/dipingere-naturalmente", label: t("Dipingere Naturalmente", "Painting Naturally") },
+            { href: "/pratica/arte/stone-balancing", label: "Stone Balancing" },
+          ],
+        },
+        { href: "/pratica/musica", label: t("Musica", "Music") },
+      ],
+    },
+    { href: "/educazione", label: t("Educazione", "Education") },
+    { href: "/spazio-sorgente", label: t("Spazio Sorgente", "Source Space") },
+    { href: "/contatti", label: t("Contatti", "Contacts") },
+    { href: "/news", label: "News" },
+  ];
 
   const isHome = location === "/";
 
@@ -113,10 +116,10 @@ export function Navigation() {
         )}
 
         {/* Desktop nav */}
-        <div className="hidden md:flex flex-wrap justify-end gap-x-6 gap-y-2 text-sm md:text-base font-normal tracking-wide">
+        <div className="hidden md:flex flex-wrap justify-end items-center gap-x-6 gap-y-2 text-sm md:text-base font-normal tracking-wide">
           {links.map((link) => (
-            <div 
-              key={link.href} 
+            <div
+              key={link.href}
               className="relative"
               onMouseEnter={() => setHoveredLink(link.href)}
               onMouseLeave={() => setHoveredLink(null)}
@@ -152,14 +155,14 @@ export function Navigation() {
                     transition={{ duration: 0.2 }}
                     className="absolute left-1/2 -translate-x-1/2 top-full pt-2 min-w-[160px] flex flex-col items-center gap-2 z-[60]"
                   >
-                    <div 
+                    <div
                       className={cn(
                         "pt-4 flex flex-col items-center gap-2 min-w-[180px]",
                         isHome ? "text-white" : "text-black"
                       )}
                     >
                       {link.subLinks.map((subLink) => (
-                        <div 
+                        <div
                           key={subLink.href}
                           className="relative w-full flex flex-col items-center"
                           onMouseEnter={() => setHoveredSubLink(subLink.href)}
@@ -170,7 +173,7 @@ export function Navigation() {
                               "whitespace-nowrap hover:opacity-100 transition-all duration-200 text-sm tracking-wide block py-1",
                               isHome ? "font-light" : "font-light hover:font-normal",
                               (location === subLink.href || hoveredSubLink === subLink.href)
-                                ? "opacity-100 font-bold border-b-2 border-current pb-0.5 inline-block" 
+                                ? "opacity-100 font-bold border-b-2 border-current pb-0.5 inline-block"
                                 : "opacity-80 hover:translate-x-1 inline-block"
                             )}>
                               {subLink.label}
@@ -195,8 +198,8 @@ export function Navigation() {
                                       <a className={cn(
                                         "whitespace-nowrap hover:opacity-100 transition-all duration-200 text-sm tracking-wide block py-1",
                                         isHome ? "font-light" : "font-light hover:font-normal",
-                                        location === nested.href 
-                                          ? "opacity-100 font-bold border-b-2 border-current pb-0.5" 
+                                        location === nested.href
+                                          ? "opacity-100 font-bold border-b-2 border-current pb-0.5"
                                           : "opacity-80 hover:translate-x-1"
                                       )}>
                                         {nested.label}
@@ -215,6 +218,31 @@ export function Navigation() {
               </AnimatePresence>
             </div>
           ))}
+
+          {/* Language toggle */}
+          <div className="flex items-center gap-1 text-sm tracking-widest ml-2">
+            <button
+              onClick={() => setLang("it")}
+              className={cn(
+                "transition-opacity duration-200",
+                lang === "it" ? "opacity-100 font-semibold" : "opacity-40 hover:opacity-70"
+              )}
+              data-testid="button-lang-it"
+            >
+              IT
+            </button>
+            <span className="opacity-40">|</span>
+            <button
+              onClick={() => setLang("en")}
+              className={cn(
+                "transition-opacity duration-200",
+                lang === "en" ? "opacity-100 font-semibold" : "opacity-40 hover:opacity-70"
+              )}
+              data-testid="button-lang-en"
+            >
+              EN
+            </button>
+          </div>
         </div>
 
         {/* Hamburger button — mobile only */}
@@ -355,6 +383,25 @@ export function Navigation() {
                   )}
                 </div>
               ))}
+
+              {/* Mobile language toggle */}
+              <div className="flex items-center gap-3 mt-8 text-base tracking-widest text-black">
+                <button
+                  onClick={() => { setLang("it"); closeMobile(); }}
+                  className={cn(lang === "it" ? "opacity-100 font-semibold" : "opacity-40")}
+                  data-testid="button-lang-it-mobile"
+                >
+                  IT
+                </button>
+                <span className="opacity-40">|</span>
+                <button
+                  onClick={() => { setLang("en"); closeMobile(); }}
+                  className={cn(lang === "en" ? "opacity-100 font-semibold" : "opacity-40")}
+                  data-testid="button-lang-en-mobile"
+                >
+                  EN
+                </button>
+              </div>
             </div>
           </motion.div>
         )}
