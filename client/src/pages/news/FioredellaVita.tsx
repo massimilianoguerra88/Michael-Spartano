@@ -2,7 +2,6 @@ import { Navigation } from "@/components/Navigation";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { useT } from "@/i18n/useT";
-import { renderLines } from "@/i18n/renderLines";
 
 export default function FioredellaVitaNews() {
   const t = useT();
@@ -43,15 +42,15 @@ export default function FioredellaVitaNews() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          className="max-w-xl text-left"
+          className="max-w-xl text-left font-serif text-base text-foreground/80 leading-relaxed"
         >
-          <div className="space-y-8 font-serif text-base text-foreground/80 leading-relaxed">
-            <p>{renderLines(v.p1)}</p>
-            <p>{renderLines(v.p2)}</p>
-            <p className="whitespace-pre-line">{v.p3}</p>
-            <p className="whitespace-pre-line">{v.p4}</p>
-            <p className="whitespace-pre-line">{v.p5}</p>
-          </div>
+          {v.lines.map((line, i) =>
+            line === "" ? (
+              <div key={i} className="h-[1em]" />
+            ) : (
+              <p key={i}>{line}</p>
+            )
+          )}
         </motion.div>
 
       </main>
