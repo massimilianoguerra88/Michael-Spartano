@@ -42,7 +42,7 @@ export default function FioredellaVitaNews() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          className="max-w-xl text-left font-serif text-base text-foreground/80 leading-relaxed"
+          className="max-w-2xl text-left font-serif text-base text-foreground/80 leading-relaxed"
         >
           {v.lines.map((line, i) =>
             line === "" ? (
