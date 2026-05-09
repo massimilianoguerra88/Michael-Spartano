@@ -278,9 +278,7 @@ export const en: Translations = {
       subtitle: "Sacred Geometry Seminar",
       lines: [
         "Harmony, perfection, balance.",
-        "",
         "The Flower of Life is one of the most ancient symbols of sacred geometry:",
-        "",
         "it represents the interconnection of all things.",
         "",
         "During this seminar you will live a direct experience that unites meditation, theory and practice.",

@@ -276,9 +276,7 @@ export const it = {
       subtitle: "Seminario di Geometria Sacra",
       lines: [
         "Armonia, perfezione, equilibrio.",
-        "",
         "Il Fiore della Vita è uno dei simboli più antichi della geometria sacra:",
-        "",
         "rappresenta l’interconnessione di tutte le cose.",
         "",
         "Durante questo seminario vivrai un’esperienza diretta che unisce meditazione, teoria e pratica.",
