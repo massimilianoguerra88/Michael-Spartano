@@ -7,6 +7,7 @@ import imgAbbracciacolori from "@/assets/images/disegni/abbracciacolori.jpg";
 import imgNelleMani from "@/assets/images/disegni/nelle_mani_della_vita.jpg";
 import imgSurrendering from "@/assets/images/disegni/surrendering.jpg";
 import imgVitaAttraverso from "@/assets/images/disegni/vita_attraverso.jpg";
+import imgSognoDelReale from "@/assets/images/disegni/il_sogno_del_reale.jpg";
 import { useT } from "@/i18n/useT";
 
 const artworks = [
@@ -17,6 +18,7 @@ const artworks = [
   { id: 5, title: "Caratteristiche del corpo", img: imgCaratteristiche },
   { id: 6, title: "La gabbia del 'me'", img: imgGabbia },
   { id: 7, title: "Abbracciacolori", img: imgAbbracciacolori },
+  { id: 8, title: "Il sogno del reale", img: imgSognoDelReale, year: "2026" },
 ];
 
 export default function Disegni() {
@@ -66,7 +68,7 @@ export default function Disegni() {
                   <div className="text-sm text-foreground/60 font-serif leading-relaxed">
                     <span>{t.disegni.medium}</span><br />
                     <span>{t.disegni.size}</span><br />
-                    <span>{t.disegni.year}</span>
+                    <span>{art.year ?? t.disegni.year}</span>
                   </div>
                 </div>
               </motion.div>
