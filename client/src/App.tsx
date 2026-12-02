@@ -92,6 +92,9 @@ function Router() {
         <Route path="/news/il-fiore-della-vita">
           {() => <Redirect to="/news/sound-healing" replace />}
         </Route>
+        <Route path="/news/la-voce-della-natura">
+          {() => <Redirect to="/news/sound-healing" replace />}
+        </Route>
         <Route path="/news/sound-healing" component={SoundHealingNews} />
         <Route component={NotFound} />
       </Switch>
