@@ -153,17 +153,31 @@ export function Navigation() {
               key={link.href}
               className="relative"
               onMouseEnter={() => setHoveredLink(link.href)}
-              onMouseLeave={() => setHoveredLink(null)}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) {
+                  setHoveredLink(null);
+                  setHoveredSubLink(null);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setHoveredLink(null);
+                  setHoveredSubLink(null);
+                }
+              }}
             >
               {link.subLinks ? (
-                <span
+                <button
+                  type="button"
                   className={cn(
-                    "hover:opacity-100 transition-opacity duration-300 relative group opacity-100 block py-2 cursor-default select-none",
+                    "bg-transparent text-inherit hover:opacity-100 transition-opacity duration-300 relative group opacity-100 block py-2 cursor-default select-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-current focus-visible:outline-offset-2",
                     location.startsWith(link.href) && "opacity-100 font-normal"
                   )}
+                  aria-expanded={hoveredLink === link.href}
+                  onFocus={() => setHoveredLink(link.href)}
                 >
                   {link.label}
-                </span>
+                </button>
               ) : (
                 <Link href={link.href}>
                   <a
@@ -194,19 +208,42 @@ export function Navigation() {
                           key={subLink.href}
                           className="relative w-full flex flex-col items-center"
                           onMouseEnter={() => setHoveredSubLink(subLink.href)}
-                          onMouseLeave={() => setHoveredSubLink(null)}
+                          onMouseLeave={(event) => {
+                            if (!event.currentTarget.contains(document.activeElement)) {
+                              setHoveredSubLink(null);
+                            }
+                          }}
                         >
-                          <Link href={subLink.href}>
-                            <a className={cn(
+                          {subLink.subLinks ? (
+                            <button
+                              type="button"
+                              className={cn(
                               "whitespace-nowrap hover:opacity-100 transition-all duration-200 text-sm tracking-wide block py-1",
                               isHome ? "font-light" : "font-light hover:font-normal",
                               (location === subLink.href || hoveredSubLink === subLink.href)
                                 ? "opacity-100 font-bold border-b-2 border-current pb-0.5 inline-block"
-                                : "opacity-80 hover:translate-x-1 inline-block"
-                            )}>
+                                  : "opacity-80 hover:translate-x-1 inline-block",
+                                "bg-transparent border-0 text-inherit cursor-default focus-visible:outline focus-visible:outline-1 focus-visible:outline-current focus-visible:outline-offset-2"
+                              )}
+                              aria-expanded={hoveredSubLink === subLink.href}
+                              onFocus={() => setHoveredSubLink(subLink.href)}
+                              onClick={() => setHoveredSubLink(subLink.href)}
+                            >
                               {subLink.label}
-                            </a>
-                          </Link>
+                            </button>
+                          ) : (
+                            <Link href={subLink.href}>
+                              <a className={cn(
+                                "whitespace-nowrap hover:opacity-100 transition-all duration-200 text-sm tracking-wide block py-1",
+                                isHome ? "font-light" : "font-light hover:font-normal",
+                                (location === subLink.href || hoveredSubLink === subLink.href)
+                                  ? "opacity-100 font-bold border-b-2 border-current pb-0.5 inline-block"
+                                  : "opacity-80 hover:translate-x-1 inline-block"
+                              )}>
+                                {subLink.label}
+                              </a>
+                            </Link>
+                          )}
 
                           <AnimatePresence>
                             {subLink.subLinks && hoveredSubLink === subLink.href && (
@@ -299,6 +336,7 @@ export function Navigation() {
                       <button
                         onClick={() => toggleMobileSection(link.href)}
                         className="w-full text-left font-serif text-xl tracking-wide py-4 border-b border-black/10 flex justify-between items-center text-black"
+                        aria-expanded={expandedMobile === link.href}
                       >
                         <span>{link.label}</span>
                         <span className={cn(
@@ -324,6 +362,7 @@ export function Navigation() {
                                       <button
                                         onClick={() => toggleMobileNested(subLink.href)}
                                         className="w-full text-left font-serif text-base tracking-wide py-3 border-b border-black/5 flex justify-between items-center text-black/80"
+                                        aria-expanded={expandedMobileNested === subLink.href}
                                       >
                                         <span>{subLink.label}</span>
                                         <span className={cn(

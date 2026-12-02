@@ -1,0 +1,1 @@
+- [Practice navigation](practice-navigation.md) — Non-Dualismo and Arte are submenu categories; Musica stays directly navigable because it has its own content.
