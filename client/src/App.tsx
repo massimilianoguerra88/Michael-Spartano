@@ -1,4 +1,4 @@
-import { Switch, Route, useLocation } from "wouter";
+import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,8 +11,6 @@ import MichaelSpartano from "@/pages/MichaelSpartano";
 import SpazioSorgente from "@/pages/SpazioSorgente";
 import Contatti from "@/pages/Contatti";
 import Educazione from "@/pages/Educazione";
-import NonDualismo from "@/pages/pratica/NonDualismo";
-import Arte from "@/pages/pratica/Arte";
 import Musica from "@/pages/pratica/Musica";
 import FioredellaVita from "@/pages/pratica/FioredellaVita";
 import StoneBalancing from "@/pages/pratica/StoneBalancing";
@@ -71,11 +69,15 @@ function Router() {
         <Route path="/pratica">
           {() => <Placeholder title="Pratica" />}
         </Route>
-        <Route path="/pratica/non-dualismo" component={NonDualismo} />
+        <Route path="/pratica/non-dualismo">
+          {() => <Redirect to="/pratica/non-dualismo/sessione-individuale" replace />}
+        </Route>
         <Route path="/pratica/non-dualismo/sessione-individuale" component={SessioneIndividuale} />
         <Route path="/pratica/non-dualismo/seminario" component={Seminario} />
         <Route path="/pratica/non-dualismo/meditazione" component={Meditazione} />
-        <Route path="/pratica/arte" component={Arte} />
+        <Route path="/pratica/arte">
+          {() => <Redirect to="/pratica/arte/il-fiore-della-vita" replace />}
+        </Route>
         <Route path="/pratica/arte/il-fiore-della-vita" component={FioredellaVita} />
         <Route path="/opere/land-art" component={LandArt} />
         <Route path="/pratica/arte/corpo-natura" component={CorpoNatura} />
