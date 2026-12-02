@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { useT } from "@/i18n/useT";
 
-export default function FioredellaVitaNews() {
+export default function SoundHealingNews() {
   const t = useT();
-  const v = t.news.fioredellaVita;
+  const event = t.news.soundHealing;
 
   return (
     <motion.div
@@ -20,7 +20,6 @@ export default function FioredellaVitaNews() {
       </div>
 
       <main className="flex-1 w-full pt-28 md:pt-48 px-6 md:px-12 pb-16 md:pb-32 max-w-7xl mx-auto">
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -28,13 +27,15 @@ export default function FioredellaVitaNews() {
           className="mb-16 md:mb-24"
         >
           <Link href="/news">
-            <a className="font-serif text-sm text-foreground/50 hover:text-foreground/80 transition-colors duration-300 cursor-pointer mb-6 inline-block">← News</a>
+            <a className="font-serif text-sm text-foreground/50 hover:text-foreground/80 transition-colors duration-300 cursor-pointer mb-6 inline-block">
+              ← News
+            </a>
           </Link>
           <h1 className="text-2xl md:text-3xl font-normal font-serif text-foreground/90">
-            {v.title}
+            {event.title}
           </h1>
           <p className="text-lg font-serif italic text-foreground/75 mt-1">
-            {v.subtitle}
+            {event.subtitle}
           </p>
         </motion.div>
 
@@ -44,7 +45,7 @@ export default function FioredellaVitaNews() {
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
           className="max-w-2xl text-left font-serif text-base text-foreground/80 leading-relaxed"
         >
-          {v.lines.map((line, i) =>
+          {event.lines.map((line, i) =>
             line === "" ? (
               <div key={i} className="h-[1em]" />
             ) : (
@@ -52,7 +53,6 @@ export default function FioredellaVitaNews() {
             )
           )}
         </motion.div>
-
       </main>
     </motion.div>
   );

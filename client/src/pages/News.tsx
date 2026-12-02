@@ -2,17 +2,17 @@ import { Navigation } from "@/components/Navigation";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { useT } from "@/i18n/useT";
-import locandina1 from "@assets/PHOTO-2026-05-02-13-17-55_1777808243166.jpg";
+import soundHealingPoster from "@assets/SOUND_HEALING_1796226353231.png";
 
 export default function News() {
   const t = useT();
 
   const events = [
     {
-      src: locandina1,
-      title: t.news.fioredellaVita.title,
-      subtitle: t.news.fioredellaVita.subtitle,
-      slug: "il-fiore-della-vita",
+      src: soundHealingPoster,
+      title: t.news.soundHealing.title,
+      subtitle: t.news.soundHealing.subtitle,
+      slug: "sound-healing",
     },
   ];
 
