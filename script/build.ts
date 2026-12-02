@@ -68,6 +68,8 @@ const spaRoutes = [
   "spazio-sorgente",
   "contatti",
   "news",
+  "news/il-fiore-della-vita",
+  "news/sound-healing",
   "news/la-voce-della-natura",
 ];
 
