@@ -12,8 +12,8 @@ import { useT } from "@/i18n/useT";
 import { renderLines } from "@/i18n/renderLines";
 
 const photos = [
-  { src: img1, alt: "Cesto e secchio con foglie e materiali naturali" },
-  { src: img2, alt: "Adulto disteso a terra, bambino in piedi accanto" },
+  { src: img1, alt: "Bambino e adulto sul pavimento tra foglie e materiali naturali" },
+  { src: img2, alt: "Bambino nel giardino accanto a un adulto disteso" },
   { src: img3, alt: "Adulto e bambini seduti osservano i materiali naturali disposti" },
   { src: img4, alt: "Materiali naturali disposti a terra: foglie, bacche, rametti" },
   { src: img5, alt: "Sagoma del corpo tracciata con rami e materiali naturali sul pavimento" },
